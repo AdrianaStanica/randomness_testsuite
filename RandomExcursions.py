@@ -12,6 +12,7 @@ from numpy import where as where
 from numpy import zeros as zeros
 from scipy.special import erfc as erfc
 from scipy.special import gammaincc as gammaincc
+import time
 
 class RandomExcursions:
 
@@ -29,7 +30,7 @@ class RandomExcursions:
         :param      verbose         True to display the debug messgae, False to turn off debug message
         :return:    (p_value, bool) A tuple which contain the p_value and result of frequency_test(True or False)
         """
-
+        start_time = time.time()
         length_of_binary_data = len(binary_data)
         # Form the normalized (-1, +1) sequence X in which the zeros and ones of the input sequence (ε)
         # are converted to values of –1 and +1 via X = X1, X2, … , Xn, where Xi = 2εi – 1.
@@ -93,7 +94,20 @@ class RandomExcursions:
             result.append((states[count], x_values[count], xObs[count], item, (item >= 0.01)))
             count += 1
 
-        return result
+        p_values_dict = {}
+        count = 0
+        for item in p_values:
+            p_values_dict[states[count]] = item
+            count += 1
+
+        end_time = time.time()
+        elapsed_time = end_time - start_time
+        
+        return {
+            'P-value': p_values_dict,
+            'elapsed_time': elapsed_time
+        }
+        #return result
 
     @staticmethod
     def variant_test(binary_data:str, verbose=False):
@@ -104,6 +118,7 @@ class RandomExcursions:
         :param verbose:
         :return:
         """
+        start_time = time.time()
         length_of_binary_data = len(binary_data)
         int_data = zeros(length_of_binary_data)
 
@@ -163,7 +178,19 @@ class RandomExcursions:
             result.append((states[count], li_data[count][0], li_data[count][1], item, (item >= 0.01)))
             count += 1
 
-        return result
+        p_values_dict = {}
+        count = 0
+        for item in p_values:
+            p_values_dict[states[count]] = item
+            count += 1
+
+        end_time = time.time()
+        elapsed_time = end_time - start_time
+
+        return {
+            'P-value': p_values_dict,
+            'elapsed_time': elapsed_time
+        }
 
     @staticmethod
     def get_pi_value(k, x):

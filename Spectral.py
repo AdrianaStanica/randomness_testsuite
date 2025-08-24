@@ -5,6 +5,7 @@ from math import sqrt as sqrt
 from numpy import where as where
 from scipy import fftpack as sff
 from scipy.special import erfc as erfc
+import time
 
 class SpectralTest:
 
@@ -22,6 +23,7 @@ class SpectralTest:
         :param      verbose             True to display the debug messgae, False to turn off debug message
         :return:    (p_value, bool)     A tuple which contain the p_value and result of frequency_test(True or False)
         """
+        start_time = time.time()
         length_of_binary_data = len(binary_data)
         plus_one_minus_one = []
 
@@ -60,6 +62,9 @@ class SpectralTest:
         # Step 8 - Compute p_value = erfc(abs(d)/sqrt(2))
         p_value = erfc(fabs(d) / sqrt(2))
 
+        elapsed_time = time.time() - start_time
+
+
         if verbose:
             print('Discrete Fourier Transform (Spectral) Test DEBUG BEGIN:')
             print('\tLength of Binary Data:\t', length_of_binary_data)
@@ -70,4 +75,8 @@ class SpectralTest:
             print('\tP-Value:\t\t\t\t', p_value)
             print('DEBUG END.')
 
-        return (p_value, (p_value >= 0.01))
+        #return (p_value, (p_value >= 0.01))
+        return {
+            'P-value': p_value,
+            'elapsed_time': elapsed_time
+        }

@@ -1,6 +1,7 @@
 from math import log as log
 from numpy import zeros as zeros
 from scipy.special import gammaincc as gammaincc
+import time
 
 class ApproximateEntropy:
 
@@ -19,6 +20,7 @@ class ApproximateEntropy:
         :param      pattern_length:     the length of the pattern (m)
         :return:    ((p_value1, bool), (p_value2, bool)) A tuple which contain the p_value and result of serial_test(True or False)
         """
+        start_time = time.time()
         length_of_binary_data = len(binary_data)
 
         # Augment the n-bit sequence to create n overlapping m-bit sequences by appending m-1 bits
@@ -55,6 +57,8 @@ class ApproximateEntropy:
 
         p_value = gammaincc(pow(2, pattern_length - 1), xObs / 2.0)
 
+        elapsed_time = time.time() - start_time
+
         if verbose:
             print('Approximate Entropy Test DEBUG BEGIN:')
             print("\tLength of input:\t\t\t", length_of_binary_data)
@@ -64,4 +68,8 @@ class ApproximateEntropy:
             print('\tP-Value:\t\t\t\t\t', p_value)
             print('DEBUG END.')
 
-        return (p_value, (p_value >= 0.01))
+        #return (p_value, (p_value >= 0.01))
+        return {
+            'P-value': p_value,
+            'elapsed_time': elapsed_time
+        }

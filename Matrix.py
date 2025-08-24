@@ -1,12 +1,13 @@
-from BinaryMatrix import BinaryMatrix as bm
+from randomness_testsuite.BinaryMatrix import BinaryMatrix as bm
 from math import exp as exp
 from math import floor as floor
 from numpy import zeros as zeros
+import time
 
 class Matrix:
 
     @staticmethod
-    def binary_matrix_rank_text(binary_data:str, verbose=False, rows_in_matrix = 32, columns_in_matrix = 32):
+    def binary_matrix_rank_test(binary_data:str, verbose=False, rows_in_matrix=32, columns_in_matrix=32):
         """
         Note that this description is taken from the NIST documentation [1]
         [1] http://csrc.nist.gov/publications/nistpubs/800-22-rev1a/SP800-22rev1a.pdf
@@ -20,7 +21,7 @@ class Matrix:
         :param      columns_in_matrix   Fixed for 32
         :return     (p_value, bool)     A tuple which contain the p_value and result of frequency_test(True or False)
         """
-
+        start_time = time.time()  
         shape = (rows_in_matrix, columns_in_matrix)
         length_of_binary_data = len(binary_data)
         block_size = int(rows_in_matrix * columns_in_matrix)
@@ -76,6 +77,20 @@ class Matrix:
                 print('\tP-Value:\t\t\t', p_value)
                 print('DEBUG END.')
 
-            return (p_value, (p_value >= 0.01))
+            end_time = time.time()
+            elapsed_time = end_time - start_time
+
+            return {
+                #'Blocks': blocks,
+                #'Ranks': ranks,
+                #'Frequencies': {
+                #    'Full rank (F_M)': F_M,
+                #    'Full rank - 1 (F_M_minus_1)': F_M_minus_1,
+                #    'Remaining': F_remaining
+                #},
+                #'Chi-square statistic': chi_square,
+                'P-value': p_value,
+                'elapsed_time': elapsed_time
+            }    
         else:
             return (-1.0, False)

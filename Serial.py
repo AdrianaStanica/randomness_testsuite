@@ -1,5 +1,7 @@
 from numpy import zeros as zeros
 from scipy.special import gammaincc as gammaincc
+import time
+
 class Serial:
 
     @staticmethod
@@ -18,6 +20,7 @@ class Serial:
         :param      pattern_length:     the length of the pattern (m)
         :return:    ((p_value1, bool), (p_value2, bool)) A tuple which contain the p_value and result of serial_test(True or False)
         """
+        start_time = time.time()
         length_of_binary_data = len(binary_data)
         binary_data += binary_data[:(pattern_length -1):]
 
@@ -57,6 +60,8 @@ class Serial:
         p_value_01 = gammaincc(pow(2, pattern_length - 1) / 2, nabla_01 / 2.0)
         p_value_02 = gammaincc(pow(2, pattern_length - 2) / 2, nabla_02 / 2.0)
 
+        p_values = {1:p_value_01, 2:p_value_02}
+
         if verbose:
             print('Serial Test DEBUG BEGIN:')
             print("\tLength of input:\t", length_of_binary_data)
@@ -66,4 +71,12 @@ class Serial:
             print('\tP-Value 02:\t\t\t', p_value_02)
             print('DEBUG END.')
 
-        return ((p_value_01, p_value_01 >= 0.01), (p_value_02, p_value_02 >= 0.01))
+        #return ((p_value_01, p_value_01 >= 0.01), (p_value_02, p_value_02 >= 0.01))
+        end_time = time.time()
+        elapsed_time = end_time - start_time
+
+        return {
+
+            'P-value': p_values,
+            'elapsed_time': elapsed_time
+        }

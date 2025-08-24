@@ -6,6 +6,7 @@ from numpy import sqrt as sqrt
 from numpy import sum as sum
 from numpy import zeros as zeros
 from scipy.stats import norm as norm
+import time
 
 class CumulativeSums:
 
@@ -28,7 +29,7 @@ class CumulativeSums:
         :return:    (p_value, bool) A tuple which contain the p_value and result of frequency_test(True or False)
 
         """
-
+        start_time = time.time()
         length_of_binary_data = len(binary_data)
         counts = zeros(length_of_binary_data)
 
@@ -78,4 +79,12 @@ class CumulativeSums:
             print('\tP-Value:\t\t\t', p_value)
             print('DEBUG END.')
 
-        return (p_value, (p_value >= 0.01))
+        #return (p_value, (p_value >= 0.01))
+        end_time = time.time()
+        elapsed_time = end_time - start_time
+
+        return {
+
+            'P-value': p_value,
+            'elapsed_time': elapsed_time
+        }

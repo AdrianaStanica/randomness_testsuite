@@ -3,6 +3,7 @@ from math import floor as floor
 from math import sqrt as sqrt
 from scipy.special import erfc as erfc
 from scipy.special import gammaincc as gammaincc
+import time
 
 class FrequencyTest:
 
@@ -23,7 +24,7 @@ class FrequencyTest:
         :return:    (p_value, bool)     A tuple which contain the p_value and result of frequency_test(True or False)
 
         """
-
+        start_time = time.time()
         length_of_bit_string = len(binary_data)
 
         # Variable for S(n)
@@ -54,8 +55,14 @@ class FrequencyTest:
             print('\tP-Value:\t\t\t', p_value)
             print('DEBUG END.')
 
+        elapsed_time = time.time() - start_time
+
         # return a p_value and randomness result
-        return (p_value, (p_value >= 0.01))
+        #return (p_value, (p_value >= 0.01))
+        return {
+            'P-value': p_value,
+            'elapsed_time': elapsed_time
+        }
 
     @staticmethod
     def block_frequency(binary_data:str, block_size=128, verbose=False):
@@ -70,7 +77,7 @@ class FrequencyTest:
         :param      verbose             True to display the debug messgae, False to turn off debug message
         :return:    (p_value, bool)     A tuple which contain the p_value and result of frequency_test(True or False)
         """
-
+        start_time = time.time()
         length_of_bit_string = len(binary_data)
 
 
@@ -114,7 +121,7 @@ class FrequencyTest:
 
         # Compute P-Value
         p_value = gammaincc(number_of_blocks / 2, result / 2)
-
+        elapsed_time = time.time() - start_time
         if verbose:
             print('Frequency Test (Block Frequency Test) DEBUG BEGIN:')
             print("\tLength of input:\t", length_of_bit_string)
@@ -126,4 +133,8 @@ class FrequencyTest:
             print('\tP-Value:\t\t\t', p_value)
             print('DEBUG END.')
 
-        return (p_value, (p_value >= 0.01))
+        #return (p_value, (p_value >= 0.01))
+        return {
+            'P-value': p_value,
+            'elapsed_time': elapsed_time
+        }

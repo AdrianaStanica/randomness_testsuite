@@ -1,4 +1,5 @@
 from math import floor as floor
+import time
 from numpy import array as array
 from numpy import exp as exp
 from numpy import zeros as zeros
@@ -24,7 +25,7 @@ class TemplateMatching:
         :param      block               The number of independent blocks. Has been fixed at 8 in the test code.
         :return:    (p_value, bool)     A tuple which contain the p_value and result of frequency_test(True or False)
         """
-
+        start_time = time.time()
         length_of_binary = len(binary_data)
         pattern_size = len(template_pattern)
         block_size = floor(length_of_binary / block)
@@ -59,17 +60,16 @@ class TemplateMatching:
         # Calculate and return the p value statistic
         p_value = gammaincc((block / 2), (xObs / 2))
 
-        if verbose:
-            print('Non-Overlapping Template Test DEBUG BEGIN:')
-            print("\tLength of input:\t\t", length_of_binary)
-            print('\tValue of Mean (µ):\t\t', mean)
-            print('\tValue of Variance(σ):\t', variance)
-            print('\tValue of W:\t\t\t\t', pattern_counts)
-            print('\tValue of xObs:\t\t\t', xObs)
-            print('\tP-Value:\t\t\t\t', p_value)
-            print('DEBUG END.')
+        #return (p_value, (p_value >= 0.01))
+        end_time = time.time()
+        elapsed_time = end_time - start_time
 
-        return (p_value, (p_value >= 0.01))
+        #return (p_value, (p_value > 0.01))
+        return {
+
+            'P-value': p_value,
+            'elapsed_time': elapsed_time
+        }
 
     @staticmethod
     def overlapping_patterns(binary_data:str, verbose=False, pattern_size=9, block_size=1032):
@@ -88,6 +88,7 @@ class TemplateMatching:
         :param      block_size:     the length of the block
         :return:    (p_value, bool) A tuple which contain the p_value and result of frequency_test(True or False)
         """
+        start_time = time.time()
         length_of_binary_data = len(binary_data)
         pattern = ''
         for count in range(pattern_size):
@@ -137,7 +138,16 @@ class TemplateMatching:
             print('DEBUG END.')
 
 
-        return (p_value, (p_value >= 0.01))
+        #return (p_value, (p_value >= 0.01))
+        end_time = time.time()
+        elapsed_time = end_time - start_time
+
+        #return (p_value, (p_value > 0.01))
+        return {
+
+            'P-value': p_value,
+            'elapsed_time': elapsed_time
+        }
 
     @staticmethod
     def get_prob(u, x):
